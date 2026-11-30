@@ -13,7 +13,6 @@
     }
 
     button.setAttribute("aria-pressed", dark ? "true" : "false");
-    button.textContent = dark ? "Light" : "Dark";
     button.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
   }
 
@@ -27,6 +26,9 @@
   }
 
   applyTheme(saved);
+  window.requestAnimationFrame(function () {
+    root.classList.add("theme-ready");
+  });
 
   if (button) {
     button.addEventListener("click", function () {
@@ -34,6 +36,87 @@
       applyTheme(next);
       try {
         localStorage.setItem(storageKey, next);
+      } catch (error) {}
+    });
+  }
+})();
+
+// Slides the navigation highlight from the page just left, the same way the theme switch moves.
+(function () {
+  var list = document.querySelector(".nav-list");
+  var knob = document.querySelector(".nav-knob");
+
+  if (!list || !knob) {
+    return;
+  }
+
+  var links = list.querySelectorAll("a");
+  var storageKey = "field-notes-nav";
+  var shifts = ["0%", "100%", "200%", "300%"];
+  var current = 0;
+  var index;
+
+  for (index = 0; index < links.length; index += 1) {
+    if (links[index].getAttribute("aria-current") === "page") {
+      current = index;
+    }
+  }
+
+  var previous = current;
+
+  try {
+    var saved = sessionStorage.getItem(storageKey);
+
+    if (saved !== null && saved !== "") {
+      previous = Number(saved);
+    }
+  } catch (error) {
+    previous = current;
+  }
+
+  if (isNaN(previous) || previous < 0 || previous > links.length - 1) {
+    previous = current;
+  }
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function place(spot) {
+    knob.style.transform = "translateX(" + shifts[spot] + ")";
+  }
+
+  if (reduceMotion || previous === current) {
+    document.documentElement.classList.remove("nav-sliding");
+    document.documentElement.removeAttribute("data-nav-from");
+  } else {
+    knob.style.transition = "transform 420ms cubic-bezier(0.22, 0.8, 0.28, 1)";
+    place(previous);
+    knob.getBoundingClientRect();
+
+    window.requestAnimationFrame(function () {
+      document.documentElement.classList.remove("nav-sliding");
+      document.documentElement.removeAttribute("data-nav-from");
+      place(current);
+    });
+
+    knob.addEventListener("transitionend", function finish(event) {
+      if (event.propertyName !== "transform") {
+        return;
+      }
+
+      knob.style.transition = "";
+      knob.style.transform = "";
+      knob.removeEventListener("transitionend", finish);
+    });
+  }
+
+  try {
+    sessionStorage.setItem(storageKey, String(current));
+  } catch (error) {}
+
+  for (index = 0; index < links.length; index += 1) {
+    links[index].addEventListener("click", function () {
+      try {
+        sessionStorage.setItem(storageKey, String(current));
       } catch (error) {}
     });
   }

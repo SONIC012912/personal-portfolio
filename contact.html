@@ -5,12 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact | Barat Namazov</title>
   <meta name="description" content="Contact Barat Namazov.">
-  <link rel="stylesheet" href="css/styles.css?v=20261127">
+  <link rel="stylesheet" href="css/styles.css?v=20261130f">
   <script>
     (function () {
       try {
         if (localStorage.getItem("field-notes-theme") === "dark") {
           document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (error) {}
+
+      try {
+        var names = ["index.html", "about.html", "projects.html", "contact.html"];
+        var file = location.pathname.split("/").pop() || "index.html";
+        var here = names.indexOf(file);
+        var from = Number(sessionStorage.getItem("field-notes-nav"));
+
+        if (here > -1 && from !== here && from >= 0 && from <= 3) {
+          document.documentElement.classList.add("nav-sliding");
+          document.documentElement.setAttribute("data-nav-from", String(from));
         }
       } catch (error) {}
     })();
@@ -26,9 +38,25 @@
           <li><a href="about.html">About</a></li>
           <li><a href="projects.html">Projects</a></li>
           <li><a href="contact.html" aria-current="page">Contact</a></li>
+          <span class="nav-knob" aria-hidden="true"></span>
         </ul>
       </nav>
-      <button type="button" class="theme-toggle" aria-pressed="false">Dark</button>
+      <button type="button" class="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+        <span class="theme-toggle-knob" aria-hidden="true"></span>
+        <span class="theme-toggle-icon theme-toggle-sun" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3.4" fill="currentColor"></circle>
+            <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+              <path d="M12 3.2v1.8M12 19v1.8M3.2 12h1.8M19 12h1.8M5.8 5.8l1.3 1.3M16.9 16.9l1.3 1.3M18.2 5.8l-1.3 1.3M7.1 16.9l-1.3 1.3"></path>
+            </g>
+          </svg>
+        </span>
+        <span class="theme-toggle-icon theme-toggle-moon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path fill="currentColor" d="M14.8 3.4a7.6 7.6 0 1 0 6.2 12.4A8.2 8.2 0 0 1 14.8 3.4z"></path>
+          </svg>
+        </span>
+      </button>
     </div>
   </header>
 
@@ -63,6 +91,6 @@
       <path d="M12 18V6M6.5 11.5 12 6l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
     </svg>
   </button>
-  <script src="js/effects.js?v=20261127"></script>
+  <script src="js/effects.js?v=20261130f"></script>
 </body>
 </html>
