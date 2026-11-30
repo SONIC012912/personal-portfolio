@@ -29,10 +29,13 @@ function saveCollected() {
 
 function renderJournal() {
   var count = collected.size;
-  countText.textContent = String(count) + " of " + String(totalNotes) + " notes collected";
-  progressBar.style.width = String((count / totalNotes) * 100) + "%";
-  progress.setAttribute("aria-valuenow", String(count));
-  completeNote.hidden = count < totalNotes;
+
+  if (countText && progressBar && progress && completeNote) {
+    countText.textContent = String(count) + " of " + String(totalNotes) + " notes collected";
+    progressBar.style.width = String((count / totalNotes) * 100) + "%";
+    progress.setAttribute("aria-valuenow", String(count));
+    completeNote.hidden = count < totalNotes;
+  }
 
   document.querySelectorAll("[data-stamp]").forEach(function (stamp) {
     var name = stamp.getAttribute("data-stamp");
