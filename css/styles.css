@@ -1125,6 +1125,390 @@ html:has(.page-about) {
   color: #1c3d34;
 }
 
+#project-gates .project-modal-sheet {
+  padding-top: 54px;
+}
+
+.gate-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+  column-gap: 22px;
+  align-items: start;
+}
+
+.gate-head h2 {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0 0 8px;
+  padding-right: 0;
+}
+
+.gate-head-notes {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.gate-head-notes h3 {
+  margin-top: 0;
+}
+
+.gate-sim {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin: 0 46px 0 0;
+  padding: 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(255, 252, 246, 0.72);
+  color: #1c3d34;
+  backdrop-filter: blur(14px) saturate(1.25);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 10px 24px rgba(28, 36, 28, 0.08);
+}
+
+.gate-sim button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.gate-sim button:focus-visible {
+  outline: 2px solid #e8a317;
+  outline-offset: 2px;
+}
+
+.gate-sim-top,
+.gate-guess,
+.gate-challenge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.gate-sim-top {
+  justify-content: space-between;
+}
+
+.gate-sim-label,
+.gate-sim-score,
+.gate-sim-explain,
+.gate-challenge-prompt,
+.gate-feedback {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.gate-sim-label {
+  color: #8a5a12;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.gate-sim-score {
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(138, 90, 18, 0.35);
+  background: rgba(255, 252, 246, 0.8);
+  color: #1c3d34;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.gate-sim-select {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(138, 90, 18, 0.28);
+  background: rgba(28, 61, 52, 0.06);
+}
+
+.gate-sim-select button {
+  min-height: 30px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #1c3d34;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.gate-sim-select button[aria-pressed="true"] {
+  background: #1c3d34;
+  color: #f4efe4;
+}
+
+.gate-sim-stage {
+  display: grid;
+  grid-template-columns: auto 26px 64px 26px 42px;
+  grid-template-areas:
+    "inputa leada shape leadout lamp"
+    "inputb leadb shape leadout lamp";
+  align-items: center;
+  column-gap: 2px;
+  row-gap: 8px;
+  padding: 4px 2px;
+}
+
+.gate-switch[data-input="a"] { grid-area: inputa; }
+.gate-switch[data-input="b"] { grid-area: inputb; }
+.gate-lead:not(.gate-lead-b):not(.gate-lead-out) { grid-area: leada; }
+.gate-lead-b { grid-area: leadb; }
+.gate-shape { grid-area: shape; }
+.gate-lead-out { grid-area: leadout; }
+.gate-lamp { grid-area: lamp; }
+
+.gate-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #1c3d34;
+}
+
+.gate-switch-name,
+.gate-switch-value,
+.gate-out-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.gate-switch-name {
+  width: 0.9rem;
+}
+
+.gate-switch-track {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(28, 61, 52, 0.28);
+  background: rgba(28, 61, 52, 0.12);
+  box-shadow: inset 0 1px 2px rgba(28, 36, 28, 0.12);
+}
+
+.gate-switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fffdf8;
+  box-shadow: 0 1px 3px rgba(28, 36, 28, 0.25);
+  transition: transform 280ms cubic-bezier(0.22, 0.8, 0.28, 1);
+}
+
+.gate-switch[aria-pressed="true"] .gate-switch-track {
+  background: #1c3d34;
+  border-color: #1c3d34;
+}
+
+.gate-switch[aria-pressed="true"] .gate-switch-knob {
+  transform: translateX(16px);
+}
+
+.gate-switch:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.gate-lead {
+  height: 2px;
+  border-radius: 2px;
+  background: #8a7d6c;
+  transition: background-color 280ms ease, box-shadow 280ms ease, opacity 280ms ease;
+}
+
+.gate-switch[aria-pressed="true"] + .gate-lead {
+  background: #e8a317;
+  box-shadow: 0 0 8px rgba(232, 163, 23, 0.75);
+}
+
+.gate-sim.is-not .gate-lead-b {
+  opacity: 0.25;
+  background: #8a7d6c;
+  box-shadow: none;
+}
+
+.gate-sim.is-on .gate-lead-out {
+  background: #e8a317;
+  box-shadow: 0 0 8px rgba(232, 163, 23, 0.85);
+}
+
+.gate-shape {
+  width: 68px;
+  height: 50px;
+  color: #1c3d34;
+}
+
+.gate-shape svg {
+  display: none;
+  width: 100%;
+  height: 100%;
+  fill: rgba(232, 163, 23, 0.16);
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.gate-shape[data-shape="not"] .shape-not,
+.gate-shape[data-shape="and"] .shape-and,
+.gate-shape[data-shape="or"] .shape-or,
+.gate-shape[data-shape="xor"] .shape-xor {
+  display: block;
+}
+
+.shape-xor-extra {
+  fill: none;
+}
+
+.gate-sim.is-on .gate-shape svg {
+  fill: rgba(232, 163, 23, 0.55);
+}
+
+.gate-lamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.gate-bulb {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #fff, #d9d0c0 58%, #b7ab96);
+  box-shadow: inset 0 -3px 5px rgba(28, 36, 28, 0.16);
+  transition: background 280ms ease, box-shadow 280ms ease;
+}
+
+.gate-bulb-base {
+  width: 12px;
+  height: 5px;
+  border-radius: 0 0 3px 3px;
+  background: #8a5a12;
+}
+
+.gate-lamp.is-on .gate-bulb {
+  background: radial-gradient(circle at 38% 32%, #fff8e4, #f0c14a 46%, #e8a317);
+  box-shadow:
+    0 0 14px rgba(232, 163, 23, 0.9),
+    inset 0 0 6px rgba(255, 248, 228, 0.9);
+  animation: lamp-on 320ms ease;
+}
+
+.gate-out-value {
+  font-size: 0.95rem;
+}
+
+.gate-sim-explain {
+  color: #3d463c;
+  font-size: 0.86rem;
+}
+
+.gate-truth {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.gate-truth caption {
+  margin-bottom: 4px;
+  color: #8a5a12;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.gate-truth th,
+.gate-truth td {
+  padding: 3px 6px;
+  border-bottom: 1px solid rgba(138, 90, 18, 0.16);
+  text-align: center;
+}
+
+.gate-truth tr.is-active td {
+  background: rgba(232, 163, 23, 0.28);
+  font-weight: 700;
+}
+
+.gate-challenge-new,
+.gate-check,
+.gate-guess button {
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(138, 90, 18, 0.4);
+  background: rgba(255, 252, 246, 0.86);
+  color: #1c3d34;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.gate-guess button[aria-pressed="true"] {
+  background: #1c3d34;
+  border-color: #1c3d34;
+  color: #f4efe4;
+}
+
+.gate-check:disabled,
+.gate-guess button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.gate-guess[hidden],
+.gate-challenge-prompt[hidden] {
+  display: none;
+}
+
+.gate-challenge-prompt,
+.gate-feedback {
+  flex: 1 0 100%;
+  color: #3d463c;
+  font-size: 0.84rem;
+}
+
+.gate-feedback.is-correct {
+  color: #1c3d34;
+  font-weight: 700;
+}
+
+.gate-feedback.is-wrong {
+  color: #8a5a12;
+  font-weight: 700;
+}
+
+.gate-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@keyframes lamp-on {
+  0% { transform: scale(0.9); }
+  55% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
 .project-modal .modal-placeholder {
   margin-top: 12px;
   padding: 12px 14px;
@@ -1184,6 +1568,32 @@ html.modal-open {
   .project-modal-hero .project-kicker {
     top: 16px;
     left: 16px;
+  }
+
+  #project-gates .project-modal-sheet {
+    padding-top: 24px;
+  }
+
+  .gate-head {
+    grid-template-columns: 1fr;
+  }
+
+  .gate-head h2 {
+    grid-row: 1;
+    padding-right: 56px;
+    margin-right: 0;
+  }
+
+  .gate-sim {
+    grid-column: 1;
+    grid-row: 2;
+    width: auto;
+    margin: 0 0 8px;
+  }
+
+  .gate-head-notes {
+    grid-column: 1;
+    grid-row: 3;
   }
 }
 
@@ -1908,8 +2318,15 @@ html[data-theme="dark"] .project-card::after {
   }
 
   .theme-toggle-knob,
-  .nav-knob {
+  .nav-knob,
+  .gate-switch-knob,
+  .gate-bulb,
+  .gate-lead {
     transition: none;
+  }
+
+  .gate-lamp.is-on .gate-bulb {
+    animation: none;
   }
 }
 
@@ -1951,6 +2368,84 @@ html[data-theme="dark"] .gate-list li {
 
 html[data-theme="dark"] .project-modal .modal-placeholder {
   border-color: #8a7d6c;
+}
+
+html[data-theme="dark"] .gate-sim {
+  background: rgba(255, 244, 214, 0.06);
+  border-color: rgba(232, 163, 23, 0.32);
+  color: #f4efe4;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.12),
+    0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+html[data-theme="dark"] .gate-sim-label,
+html[data-theme="dark"] .gate-truth caption {
+  color: #e8a317;
+}
+
+html[data-theme="dark"] .gate-sim-score,
+html[data-theme="dark"] .gate-challenge-new,
+html[data-theme="dark"] .gate-check,
+html[data-theme="dark"] .gate-guess button {
+  background: rgba(255, 244, 214, 0.08);
+  border-color: rgba(232, 163, 23, 0.38);
+  color: #f4efe4;
+}
+
+html[data-theme="dark"] .gate-sim-select {
+  background: rgba(255, 244, 214, 0.05);
+  border-color: rgba(232, 163, 23, 0.28);
+}
+
+html[data-theme="dark"] .gate-sim-select button,
+html[data-theme="dark"] .gate-switch,
+html[data-theme="dark"] .gate-sim-explain,
+html[data-theme="dark"] .gate-challenge-prompt,
+html[data-theme="dark"] .gate-feedback {
+  color: #f4efe4;
+}
+
+html[data-theme="dark"] .gate-sim-select button[aria-pressed="true"],
+html[data-theme="dark"] .gate-guess button[aria-pressed="true"] {
+  background: #e8a317;
+  color: #1c241c;
+}
+
+html[data-theme="dark"] .gate-switch-track {
+  background: rgba(255, 244, 214, 0.08);
+  border-color: rgba(232, 163, 23, 0.35);
+}
+
+html[data-theme="dark"] .gate-switch[aria-pressed="true"] .gate-switch-track {
+  background: #e8a317;
+  border-color: #e8a317;
+}
+
+html[data-theme="dark"] .gate-switch[aria-pressed="true"] .gate-switch-knob {
+  background: #1c241c;
+}
+
+html[data-theme="dark"] .gate-shape {
+  color: #f4efe4;
+}
+
+html[data-theme="dark"] .gate-bulb {
+  background: radial-gradient(circle at 38% 32%, #6d6558, #2a332e 62%, #1a221e);
+}
+
+html[data-theme="dark"] .gate-truth th,
+html[data-theme="dark"] .gate-truth td {
+  border-bottom-color: rgba(232, 163, 23, 0.2);
+}
+
+html[data-theme="dark"] .gate-truth tr.is-active td {
+  background: rgba(232, 163, 23, 0.24);
+  color: #f4efe4;
+}
+
+html[data-theme="dark"] .gate-feedback.is-correct {
+  color: #f0c14a;
 }
 
 html[data-theme="dark"] .project-open {

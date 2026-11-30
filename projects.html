@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects | Barat Namazov</title>
   <meta name="description" content="Projects by Barat Namazov: breadboard and logic gates, Hour of Code, and robotics.">
-  <link rel="stylesheet" href="css/styles.css?v=20261130f">
+  <link rel="stylesheet" href="css/styles.css?v=20261130l">
   <script>
     (function () {
       try {
@@ -155,18 +155,90 @@
         <p class="project-kicker">Project 1</p>
       </div>
       <div class="project-modal-sheet">
-      <h2 id="project-gates-title">Breadboard and Logic Gates</h2>
+      <div class="gate-head">
+        <h2 id="project-gates-title">Breadboard and Logic Gates</h2>
+        <section class="gate-sim" aria-label="Logic gate simulator">
+          <div class="gate-sim-top">
+            <p class="gate-sim-label">Try it yourself</p>
+            <p class="gate-sim-score">Score <span data-gate-score>0</span></p>
+          </div>
+          <div class="gate-sim-select" role="group" aria-label="Choose a logic gate">
+            <button type="button" data-gate="not" aria-pressed="false">NOT</button>
+            <button type="button" data-gate="and" aria-pressed="true">AND</button>
+            <button type="button" data-gate="or" aria-pressed="false">OR</button>
+            <button type="button" data-gate="xor" aria-pressed="false">XOR</button>
+          </div>
+          <div class="gate-sim-stage">
+            <button type="button" class="gate-switch" data-input="a" aria-pressed="false" aria-label="Input A, off">
+              <span class="gate-switch-name">A</span>
+              <span class="gate-switch-track" aria-hidden="true"><span class="gate-switch-knob"></span></span>
+              <span class="gate-switch-value" data-value-a>0</span>
+            </button>
+            <span class="gate-lead" aria-hidden="true"></span>
+            <div class="gate-shape" data-shape="and">
+              <svg class="shape-not" viewBox="0 0 64 48" aria-hidden="true">
+                <polygon points="4,7 4,41 42,24"></polygon>
+                <circle cx="50" cy="24" r="6"></circle>
+              </svg>
+              <svg class="shape-and" viewBox="0 0 64 48" aria-hidden="true">
+                <path d="M6 7 H30 A17 17 0 0 1 30 41 H6 Z"></path>
+              </svg>
+              <svg class="shape-or" viewBox="0 0 64 48" aria-hidden="true">
+                <path d="M12 7 C26 7 32 16 54 24 C32 32 26 41 12 41 C22 31 22 17 12 7 Z"></path>
+              </svg>
+              <svg class="shape-xor" viewBox="0 0 64 48" aria-hidden="true">
+                <path class="shape-xor-extra" d="M6 8 C14 17 14 31 6 40"></path>
+                <path d="M14 7 C28 7 34 16 56 24 C34 32 28 41 14 41 C24 31 24 17 14 7 Z"></path>
+              </svg>
+            </div>
+            <span class="gate-lead gate-lead-out" aria-hidden="true"></span>
+            <div class="gate-lamp" data-lamp>
+              <span class="gate-bulb" aria-hidden="true"></span>
+              <span class="gate-bulb-base" aria-hidden="true"></span>
+              <span class="gate-out-value" data-output>0</span>
+            </div>
+            <button type="button" class="gate-switch" data-input="b" aria-pressed="false" aria-label="Input B, off">
+              <span class="gate-switch-name">B</span>
+              <span class="gate-switch-track" aria-hidden="true"><span class="gate-switch-knob"></span></span>
+              <span class="gate-switch-value" data-value-b>0</span>
+            </button>
+            <span class="gate-lead gate-lead-b" aria-hidden="true"></span>
+          </div>
+          <p class="gate-sim-explain" data-explain>The output is 1 only when A and B are both 1.</p>
+          <table class="gate-truth">
+            <caption>Truth table</caption>
+            <thead>
+              <tr data-truth-head></tr>
+            </thead>
+            <tbody data-truth-body></tbody>
+          </table>
+          <div class="gate-challenge">
+            <button type="button" class="gate-challenge-new" data-challenge>Random challenge</button>
+            <p class="gate-challenge-prompt" data-prompt hidden></p>
+            <div class="gate-guess" data-guess hidden>
+              <span>Your answer</span>
+              <button type="button" data-guess-value="0" aria-pressed="false">0</button>
+              <button type="button" data-guess-value="1" aria-pressed="false">1</button>
+              <button type="button" class="gate-check" data-check disabled>Check answer</button>
+            </div>
+            <p class="gate-feedback" data-feedback aria-live="polite"></p>
+          </div>
+          <p class="gate-live" data-live aria-live="polite">Output is 0</p>
+        </section>
+        <div class="gate-head-notes">
+          <h3>Technologies and tools</h3>
+          <ul class="skill-tags">
+            <li>Breadboard</li>
+            <li>Electronic circuits</li>
+            <li>AND gate</li>
+            <li>OR gate</li>
+            <li>NOT gate</li>
+            <li>XOR gate</li>
+          </ul>
+        </div>
+      </div>
       <h3>Project overview</h3>
       <p>Building and testing electronic circuits using a breadboard and different logic gates, including AND, OR, NOT, and XOR.</p>
-      <h3>Technologies and tools</h3>
-      <ul class="skill-tags">
-        <li>Breadboard</li>
-        <li>Electronic circuits</li>
-        <li>AND gate</li>
-        <li>OR gate</li>
-        <li>NOT gate</li>
-        <li>XOR gate</li>
-      </ul>
       <h3>More images</h3>
       <div class="modal-gallery">
         <div class="project-photo project-photo-real">
@@ -214,14 +286,14 @@
       </div>
       <div class="project-modal-sheet">
       <h2 id="project-hour-title">Hour of Code</h2>
-      <h3>Project overview</h3>
-      <p>Exploring coding concepts and demonstrating Hour of Code activities to students through interactive programming tasks.</p>
       <h3>Technologies and tools</h3>
       <ul class="skill-tags">
         <li>Coding concepts</li>
         <li>Interactive programming</li>
         <li>Hour of Code</li>
       </ul>
+      <h3>Project overview</h3>
+      <p>Exploring coding concepts and demonstrating Hour of Code activities to students through interactive programming tasks.</p>
       <h3>More images</h3>
       <div class="modal-gallery">
         <div class="project-photo project-photo-real">
@@ -268,8 +340,6 @@
       </div>
       <div class="project-modal-sheet">
       <h2 id="project-robotics-title">Robotics</h2>
-      <h3>Project overview</h3>
-      <p>Programming robots using specific algorithms and sequences of commands to make them draw different geometric shapes.</p>
       <h3>Technologies and tools</h3>
       <ul class="skill-tags">
         <li>Robot programming</li>
@@ -277,6 +347,8 @@
         <li>Command sequences</li>
         <li>Line following</li>
       </ul>
+      <h3>Project overview</h3>
+      <p>Programming robots using specific algorithms and sequences of commands to make them draw different geometric shapes.</p>
       <h3>More images</h3>
       <div class="modal-gallery">
         <div class="project-photo project-photo-real">
@@ -325,6 +397,6 @@
     </svg>
   </button>
   <script src="js/effects.js?v=20261130f"></script>
-  <script src="js/projects.js?v=20261130"></script>
+  <script src="js/projects.js?v=20261130i"></script>
 </body>
 </html>
