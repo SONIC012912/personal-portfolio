@@ -500,46 +500,60 @@ html:has(.page-about) {
   opacity: 0;
 }
 
-.about-nav a[aria-current="true"] .about-nav-label,
-.about-nav a:not([aria-current="true"]):hover .about-nav-label,
-.about-nav a:not([aria-current="true"]):focus-visible .about-nav-label {
+.about-nav a[aria-current="true"] .about-nav-label {
   max-width: var(--open, 11rem);
   opacity: 1;
 }
 
-.about-nav a:not([aria-current="true"]):hover,
-.about-nav a:not([aria-current="true"]):focus-visible {
-  gap: 8px;
-  padding: 0 14px 0 12px;
-}
+@media (hover: hover) and (pointer: fine) {
+  .about-nav a:not([aria-current="true"]):hover .about-nav-label,
+  .about-nav a:not([aria-current="true"]):focus-visible .about-nav-label {
+    max-width: var(--open, 11rem);
+    opacity: 1;
+  }
 
-.about-nav a:not([aria-current="true"]):hover::before,
-.about-nav a:not([aria-current="true"]):focus-visible::before {
-  inset: 0;
+  .about-nav a:not([aria-current="true"]):hover,
+  .about-nav a:not([aria-current="true"]):focus-visible {
+    gap: 8px;
+    padding: 0 14px 0 12px;
+  }
+
+  .about-nav a:not([aria-current="true"]):hover::before,
+  .about-nav a:not([aria-current="true"]):focus-visible::before {
+    inset: 0;
+  }
 }
 
 @media (max-width: 720px) {
   .about-nav {
     width: calc(100% - 16px);
-    padding: 5px;
+    max-width: calc(100vw - 16px);
+    padding: 4px;
+    overflow: hidden;
   }
 
   .about-nav a {
-    min-width: 40px;
+    min-width: 32px;
     height: 40px;
-    font-size: 0.78rem;
+    font-size: 0.72rem;
   }
 
-  .about-nav a[aria-current="true"],
-  .about-nav a:not([aria-current="true"]):hover,
-  .about-nav a:not([aria-current="true"]):focus-visible {
-    gap: 6px;
-    padding: 0 12px 0 10px;
+  .about-nav a[aria-current="true"] {
+    gap: 4px;
+    padding: 0 8px 0 6px;
   }
 
   .about-nav a svg {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 720px) and (hover: hover) and (pointer: fine) {
+  .about-nav a:not([aria-current="true"]):hover,
+  .about-nav a:not([aria-current="true"]):focus-visible {
+    gap: 4px;
+    padding: 0 8px 0 6px;
   }
 }
 
@@ -2542,12 +2556,37 @@ html[data-theme="dark"] .about-nav a:not([aria-current="true"]):focus-visible {
   color: #f4efe4;
 }
 
-html[data-theme="dark"] .about-nav a:not([aria-current="true"]):hover::before,
-html[data-theme="dark"] .about-nav a:not([aria-current="true"]):focus-visible::before {
-  inset: 0;
-  background: rgba(255, 244, 214, 0.12);
-  box-shadow: inset 0 0 0 1px rgba(232, 163, 23, 0.35);
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .about-nav a:not([aria-current="true"]):hover::before,
+  html[data-theme="dark"] .about-nav a:not([aria-current="true"]):focus-visible::before {
+    inset: 0;
+    background: rgba(255, 244, 214, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(232, 163, 23, 0.35);
+    opacity: 1;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .about-nav a:not([aria-current="true"]):hover,
+  .about-nav a:not([aria-current="true"]):focus,
+  .about-nav a:not([aria-current="true"]):focus-visible {
+    gap: 0;
+    padding: 0;
+  }
+
+  .about-nav a:not([aria-current="true"]):hover .about-nav-label,
+  .about-nav a:not([aria-current="true"]):focus .about-nav-label,
+  .about-nav a:not([aria-current="true"]):focus-visible .about-nav-label {
+    max-width: 0;
+    opacity: 0;
+  }
+
+  .about-nav a:not([aria-current="true"]):hover::before,
+  .about-nav a:not([aria-current="true"]):focus-visible::before,
+  html[data-theme="dark"] .about-nav a:not([aria-current="true"]):hover::before,
+  html[data-theme="dark"] .about-nav a:not([aria-current="true"]):focus-visible::before {
+    inset: 2px;
+  }
 }
 
 html[data-theme="dark"] .about-nav a[aria-current="true"] {
@@ -2556,6 +2595,28 @@ html[data-theme="dark"] .about-nav a[aria-current="true"] {
 
 html[data-theme="dark"] .about-nav a[aria-current="true"]:hover {
   background: transparent;
+}
+
+html[data-theme="dark"] .about-nav.is-touch a:not([aria-current="true"]):hover::before,
+html[data-theme="dark"] .about-nav.is-touch a:not([aria-current="true"]):focus-visible::before {
+  inset: 2px;
+  background: rgba(255, 244, 214, 0.14);
+  box-shadow: none;
+  opacity: 0;
+}
+
+.about-nav.is-touch a:not([aria-current="true"]):hover,
+.about-nav.is-touch a:not([aria-current="true"]):focus,
+.about-nav.is-touch a:not([aria-current="true"]):focus-visible {
+  gap: 0;
+  padding: 0;
+}
+
+.about-nav.is-touch a:not([aria-current="true"]):hover .about-nav-label,
+.about-nav.is-touch a:not([aria-current="true"]):focus .about-nav-label,
+.about-nav.is-touch a:not([aria-current="true"]):focus-visible .about-nav-label {
+  max-width: 0;
+  opacity: 0;
 }
 
 html[data-theme="dark"] .about-nav-knob {

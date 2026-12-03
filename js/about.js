@@ -113,6 +113,17 @@ renderJournal();
   var lockUntil = 0;
   var trackFrame = 0;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var touchNav = window.matchMedia("(hover: none), (pointer: coarse)");
+
+  function markTouch() {
+    nav.classList.add("is-touch");
+  }
+
+  if (touchNav.matches) {
+    markTouch();
+  }
+
+  nav.addEventListener("touchstart", markTouch, { passive: true });
 
   function measureLabels() {
     links.forEach(function (link) {
@@ -211,6 +222,10 @@ renderJournal();
     link.addEventListener("click", function () {
       lockUntil = Date.now() + 700;
       setCurrent(link.getAttribute("data-about-nav"));
+
+      if (nav.classList.contains("is-touch")) {
+        link.blur();
+      }
     });
     link.addEventListener("mouseenter", trackPointer);
     link.addEventListener("mouseleave", trackPointer);
