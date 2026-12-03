@@ -1,6 +1,9 @@
 # Personal portfolio
 
-A personal portfolio website for Barat Namazov, built for the SITE 1101 individual project. The site is still in progress. This repository saves the current pages so work can continue later.
+A personal portfolio website for Barat Namazov, built for the SITE 1101 individual project. The site is published with GitHub Pages.
+
+- Live website: https://sonic012912.github.io/personal-portfolio/
+- Repository: https://github.com/SONIC012912/personal-portfolio
 
 ## Technologies
 
@@ -8,29 +11,37 @@ A personal portfolio website for Barat Namazov, built for the SITE 1101 individu
 - CSS3
 - JavaScript
 - Git and GitHub
-- GitHub Pages for publishing, once the site is ready
+- GitHub Pages
 
-## Website features
+## Pages
 
-- **Home:** a welcome, name, short introduction, and links to the other pages. The profile photo is still a placeholder.
-- **About:** a Field Notes journal. Visitors can open a timeline, pin skill and interest cards, and stamp five notes. A progress bar shows how many notes have been collected.
-- **Projects:** three project cards for Breadboard and Logic Gates, Hour of Code, and Robotics. Project photos are placeholders.
-- **Contact:** a page for contact details. Those details have not been added yet. The page links to the existing GitHub profile.
+- **Home** introduces Barat Namazov with a short statement and a round profile photo.
+- **About** opens with the KITX Hack Camp 2026 experience, including the first-place result, certificate, and distinction badge. Later sections cover background, education, skills, interests, and goals. A section bar follows the page, and each note can be stamped.
+- **Projects** presents three study projects. Each card opens a detail view with photos and a written account of the work.
+  - Project 1, Breadboard and Logic Gates, includes a logic-gate simulator for NOT, AND, NAND, OR, and XOR, with switches, a lamp, a truth table, and a scored challenge.
+  - Project 2, Hour of Code, describes an Hour of AI session taught with Microsoft MakeCode.
+  - Project 3, Robotics, describes a LEGO Mindstorms EV3 robot programmed to follow commands and a line, using a Gyro Sensor.
+- **Contact** points to the GitHub profile. The footer icon on every page opens this repository.
 
-The shared look is the Field Notes design: a deep green header, a cream page, and small gold highlights. The layout adjusts for a wide screen and a phone.
+## Design and interaction
+
+The site uses a cream and deep-green palette with gold highlights, a glass look, and a dark theme that can be switched at any time. The choice is saved in the browser. The main navigation slides between pages. Project photos open in a detail view. On a phone, the About section bar keeps only the current section expanded.
 
 ## Folder structure
 
 ```text
 personal-portfolio/
 ├── index.html          Home page
-├── about.html          About page and field journal
+├── about.html          About page
 ├── projects.html       Projects page
 ├── contact.html        Contact page
 ├── css/
-│   └── styles.css      Shared colors and layout
+│   └── styles.css      Shared layout, theme, and components
 ├── js/
-│   └── about.js        Journal stamps and timeline
+│   ├── effects.js      Theme, page navigation, and back to top
+│   ├── about.js        Section bar and note stamps
+│   └── projects.js     Project details and the logic-gate simulator
+├── images/             Profile, experience, project, and interest photos
 ├── .vscode/
 │   └── launch.json     Optional browser launch setting
 └── README.md
@@ -52,12 +63,8 @@ Opening `index.html` directly also works for a quick look. The local server is t
 
 ## GitHub Pages
 
-These steps publish the site after the repository is on GitHub.
+The live site is already published from the `main` branch, root folder:
 
-1. On GitHub, open the `personal-portfolio` repository.
-2. Go to **Settings**, then **Pages**.
-3. Under **Build and deployment**, set the source to **Deploy from a branch**.
-4. Choose the `main` branch and the `/ (root)` folder.
-5. Save. GitHub will show a site address after the first deployment finishes. It usually looks like `https://SONIC012912.github.io/personal-portfolio/`.
+https://sonic012912.github.io/personal-portfolio/
 
-The first deployment can take a minute. Refresh the Pages settings page if the address is not there yet.
+To publish again after a change, push to `main`. GitHub Pages usually takes about a minute to update. Refresh the browser if the previous version is still showing.

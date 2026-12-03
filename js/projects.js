@@ -92,6 +92,7 @@
   var notes = {
     not: "The output is the opposite of A. On becomes off, and off becomes on.",
     and: "The output is 1 only when A and B are both 1.",
+    nand: "The output is 0 only when A and B are both 1.",
     or: "The output is 1 when at least one input is 1.",
     xor: "The output is 1 only when A and B are different."
   };
@@ -126,11 +127,19 @@
       return a === 1 && b === 1 ? 1 : 0;
     }
 
+    if (gate === "nand") {
+      return a === 1 && b === 1 ? 0 : 1;
+    }
+
     if (gate === "or") {
       return a === 1 || b === 1 ? 1 : 0;
     }
 
-    return a !== b ? 1 : 0;
+    if (gate === "xor") {
+      return a !== b ? 1 : 0;
+    }
+
+    return 0;
   }
 
   function rowsFor(gate) {
@@ -258,7 +267,7 @@
   });
 
   root.querySelector("[data-challenge]").addEventListener("click", function () {
-    var names = ["not", "and", "or", "xor"];
+    var names = ["not", "and", "nand", "or", "xor"];
     var nextGate = names[Math.floor(Math.random() * names.length)];
     var nextA = Math.random() < 0.5 ? 0 : 1;
     var nextB = nextGate === "not" ? 0 : (Math.random() < 0.5 ? 0 : 1);

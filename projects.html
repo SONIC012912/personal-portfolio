@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Projects | Barat Namazov</title>
   <meta name="description" content="Projects by Barat Namazov: breadboard and logic gates, Hour of Code, and robotics.">
-  <link rel="stylesheet" href="css/styles.css?v=20261203j">
+  <link rel="stylesheet" href="css/styles.css?v=20261203m">
   <script>
     (function () {
       try {
@@ -79,13 +79,14 @@
               <p class="project-kicker">Project 1</p>
               <h2>Breadboard and Logic Gates</h2>
               <p>
-                Building and testing electronic circuits using a breadboard and different logic gates, including AND, OR, NOT, and XOR.
+                Building and testing electronic circuits using a breadboard and different logic gates, including AND, NAND, OR, NOT, and XOR.
               </p>
               <p class="skill-label">Skills</p>
               <ul class="skill-tags">
                 <li>Breadboard</li>
                 <li>Electronic circuits</li>
                 <li>AND gate</li>
+                <li>NAND gate</li>
                 <li>OR gate</li>
                 <li>NOT gate</li>
                 <li>XOR gate</li>
@@ -166,6 +167,7 @@
             <span class="gate-sim-knob" aria-hidden="true"></span>
             <button type="button" data-gate="not" aria-pressed="false">NOT</button>
             <button type="button" data-gate="and" aria-pressed="true">AND</button>
+            <button type="button" data-gate="nand" aria-pressed="false">NAND</button>
             <button type="button" data-gate="or" aria-pressed="false">OR</button>
             <button type="button" data-gate="xor" aria-pressed="false">XOR</button>
           </div>
@@ -183,6 +185,10 @@
               </svg>
               <svg class="shape-and" viewBox="0 0 64 48" aria-hidden="true">
                 <path d="M6 7 H30 A17 17 0 0 1 30 41 H6 Z"></path>
+              </svg>
+              <svg class="shape-nand" viewBox="0 0 64 48" aria-hidden="true">
+                <path d="M4 7 H26 A17 17 0 0 1 26 41 H4 Z"></path>
+                <circle cx="50" cy="24" r="5"></circle>
               </svg>
               <svg class="shape-or" viewBox="0 0 64 48" aria-hidden="true">
                 <path d="M12 7 C26 7 32 16 54 24 C32 32 26 41 12 41 C22 31 22 17 12 7 Z"></path>
@@ -232,6 +238,7 @@
             <li>Breadboard</li>
             <li>Electronic circuits</li>
             <li>AND gate</li>
+            <li>NAND gate</li>
             <li>OR gate</li>
             <li>NOT gate</li>
             <li>XOR gate</li>
@@ -239,7 +246,7 @@
         </div>
       </div>
       <h3>Project overview</h3>
-      <p>Building and testing electronic circuits using a breadboard and different logic gates, including AND, OR, NOT, and XOR.</p>
+      <p>Building and testing electronic circuits using a breadboard and different logic gates, including AND, NAND, OR, NOT, and XOR.</p>
       <h3>More images</h3>
       <div class="modal-gallery">
         <div class="project-photo project-photo-real">
@@ -254,6 +261,7 @@
       <p>Each gate reads its inputs and gives one output. An input is either off (0) or on (1).</p>
       <ul class="gate-list">
         <li><strong>AND gate.</strong> The output is on only when every input is on. If any input is off, the output is off.</li>
+        <li><strong>NAND gate.</strong> The output is the opposite of AND. It is off only when every input is on.</li>
         <li><strong>OR gate.</strong> The output is on when at least one input is on. The output is off only when every input is off.</li>
         <li><strong>NOT gate.</strong> There is one input. The output is the opposite: on becomes off, and off becomes on.</li>
         <li><strong>XOR gate.</strong> The output is on only when the inputs are different. If the inputs match, the output is off.</li>
@@ -305,21 +313,11 @@
         </div>
       </div>
       <h3>How the project works</h3>
-      <p>An activity introduces one coding concept. Students then try that concept in an interactive task and see the result of the step they just made.</p>
-      <p class="modal-placeholder">The project works by introducing participants to programming concepts and algorithms through interactive activities using Microsoft MakeCode. 
-        First, participants are introduced to the basic principles of coding and computational thinking. 
-        Then, they follow step-by-step instructions to create programs using visual coding blocks. 
-        By arranging and connecting these blocks, participants learn how algorithms work and how sequences of instructions control a program's behavior. 
-        Throughout the session, team members guide participants, explain programming concepts, and help them complete practical coding activities.</p>
+      <p class="modal-placeholder">The session uses Microsoft MakeCode. Participants start with the basic principles of coding and computational thinking, then follow step-by-step instructions and arrange visual coding blocks into a program. Connecting the blocks shows how an algorithm works: a sequence of instructions controls what the program does. Team members guide the group, explain each concept, and help participants finish the practical activities.</p>
       <h3>My contribution</h3>
-      <p class="modal-placeholder">I actively participated in organizing and delivering an Hour of AI educational event. 
-        I helped introduce participants to programming concepts and algorithms using Microsoft MakeCode. 
-        I contributed to explaining coding activities, guiding participants through practical exercises, and encouraging them to explore computational thinking. 
-        I also collaborated with my teammates throughout the preparation and teaching process.</p>
+      <p class="modal-placeholder">I helped organize and deliver an Hour of AI educational event. I introduced participants to programming concepts and algorithms with Microsoft MakeCode, explained the coding activities, and guided them through the exercises. I worked with my teammates during both the preparation and the teaching.</p>
       <h3>What I learned</h3>
-      <p class="modal-placeholder">Through this project, I improved my understanding of algorithms, programming fundamentals, and computational thinking. 
-        I gained experience in using Microsoft MakeCode as an educational tool and learned how to explain technical concepts in a simple and engaging way. 
-        The project also strengthened my teamwork, communication, problem-solving, and presentation skills.</p>
+      <p class="modal-placeholder">I strengthened my understanding of algorithms, programming fundamentals, and computational thinking. I also learned how to use Microsoft MakeCode as a teaching tool and how to explain a technical idea in a simple way. The event improved my teamwork, communication, problem-solving, and presentation skills.</p>
       </div>
     </div>
   </dialog>
@@ -360,23 +358,12 @@
         </div>
       </div>
       <h3>How the project works</h3>
-      <p>An algorithm is a list of commands. 
-        The robot carries out that list in order, and the path of those moves draws a geometric shape.
-        For example, a square is drawn by repeating the same two commands four times: move forward, then turn by a right angle.</p>
-      <p>For example, a square is drawn by repeating the same two commands four times: move forward, then turn by a right angle.</p>
-      <p class="modal-placeholder">The robot operates using programmed algorithms that control its movement along a predefined line. 
-        The LEGO Mindstorms EV3 programmable brick processes instructions and controls the motors to guide the robot along the path. 
-        Sensors, including the Gyro Sensor, help monitor the robot's movement and detect rotation angles for more accurate navigation. 
-        By executing a sequence of programmed instructions, the robot can follow different paths autonomously without manual control.</p>
+      <p>An algorithm is a list of commands. The robot carries out that list in order, and the path of those moves draws a geometric shape. A square, for example, repeats the same two commands four times: move forward, then turn by a right angle.</p>
+      <p class="modal-placeholder">The same kind of program also guides the robot along a predefined line. The LEGO Mindstorms EV3 programmable brick processes the instructions and controls the motors. Sensors, including the Gyro Sensor, monitor the movement and detect rotation angles, so the robot can follow different paths on its own.</p>
       <h3>My contribution</h3>
-      <p class="modal-placeholder">I contributed to programming and developing the line-following robot using LEGO Mindstorms EV3. 
-        I worked with robotics algorithms and motor control to determine how the robot should move along predefined paths. 
-        I also participated in testing the robot, observing its movements, identifying errors, and improving the program to achieve smoother and more accurate performance.</p>
+      <p class="modal-placeholder">I helped program the line-following robot with LEGO Mindstorms EV3. I worked on the robotics algorithms and motor control that decide how the robot moves along a predefined path. I also tested the robot, watched its movement, found errors, and adjusted the program so the motion was smoother and more accurate.</p>
       <h3>What I learned</h3>
-      <p class="modal-placeholder">Through this project, I gained practical experience in robotics, algorithm development, and autonomous systems. 
-        I learned how to control motors, work with sensors, and translate programming instructions into physical movements. 
-        I also improved my problem-solving, debugging, teamwork, and logical thinking skills. 
-        Most importantly, I understood how software and hardware work together to create an autonomous robot.</p>
+      <p class="modal-placeholder">I gained practical experience in robotics, algorithms, and autonomous systems. I learned how to control motors, use sensors, and turn a list of instructions into physical movement. The project also improved my problem-solving, debugging, teamwork, and logical thinking, and it showed me how software and hardware work together in an autonomous robot.</p>
       </div>
     </div>
   </dialog>
@@ -384,7 +371,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>Barat Namazov</p>
-      <a class="github-link" href="https://github.com/SONIC012912" target="_blank" rel="noopener noreferrer">
+      <a class="github-link" href="https://github.com/SONIC012912/personal-portfolio" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"></path>
         </svg>
@@ -398,6 +385,6 @@
     </svg>
   </button>
   <script src="js/effects.js?v=20261130f"></script>
-  <script src="js/projects.js?v=20261203j"></script>
+  <script src="js/projects.js?v=20261203m"></script>
 </body>
 </html>
