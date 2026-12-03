@@ -396,6 +396,153 @@ html:has(.page-about) {
   padding: 56px 0 12px;
 }
 
+.about-nav {
+  position: sticky;
+  top: 12px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(760px, calc(100% - 24px));
+  margin: 18px auto 0;
+  padding: 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(138, 90, 18, 0.48);
+  background: rgba(255, 252, 246, 0.96);
+  backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(232, 163, 23, 0.2),
+    0 14px 32px rgba(28, 36, 28, 0.14);
+}
+
+.about-nav-knob {
+  position: absolute;
+  z-index: 0;
+  top: 6px;
+  left: 0;
+  height: 44px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f8d56a, #e8a317);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 6px 16px rgba(138, 90, 18, 0.32);
+  pointer-events: none;
+  transition: transform 420ms cubic-bezier(0.22, 0.8, 0.28, 1), width 420ms cubic-bezier(0.22, 0.8, 0.28, 1);
+}
+
+.about-nav a {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: auto;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 999px;
+  color: #1c3d34;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition:
+    gap 420ms cubic-bezier(0.22, 0.8, 0.28, 1),
+    padding 420ms cubic-bezier(0.22, 0.8, 0.28, 1),
+    color 220ms ease;
+}
+
+.about-nav a::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 999px;
+  background: rgba(28, 61, 52, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(138, 90, 18, 0.42);
+  opacity: 1;
+  pointer-events: none;
+  transition:
+    inset 420ms cubic-bezier(0.22, 0.8, 0.28, 1),
+    opacity 320ms ease,
+    background-color 420ms ease,
+    box-shadow 420ms ease;
+}
+
+.about-nav a svg {
+  position: relative;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  transition: transform 220ms ease;
+}
+
+.about-nav-label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition:
+    max-width 420ms cubic-bezier(0.22, 0.8, 0.28, 1),
+    opacity 320ms ease;
+}
+
+.about-nav a[aria-current="true"] {
+  gap: 8px;
+  padding: 0 14px 0 12px;
+  color: #1c241c;
+}
+
+.about-nav a[aria-current="true"]::before {
+  opacity: 0;
+}
+
+.about-nav a[aria-current="true"] .about-nav-label,
+.about-nav a:not([aria-current="true"]):hover .about-nav-label,
+.about-nav a:not([aria-current="true"]):focus-visible .about-nav-label {
+  max-width: var(--open, 11rem);
+  opacity: 1;
+}
+
+.about-nav a:not([aria-current="true"]):hover,
+.about-nav a:not([aria-current="true"]):focus-visible {
+  gap: 8px;
+  padding: 0 14px 0 12px;
+}
+
+.about-nav a:not([aria-current="true"]):hover::before,
+.about-nav a:not([aria-current="true"]):focus-visible::before {
+  inset: 0;
+}
+
+@media (max-width: 720px) {
+  .about-nav {
+    width: calc(100% - 16px);
+    padding: 5px;
+  }
+
+  .about-nav a {
+    min-width: 40px;
+    height: 40px;
+    font-size: 0.78rem;
+  }
+
+  .about-nav a[aria-current="true"],
+  .about-nav a:not([aria-current="true"]):hover,
+  .about-nav a:not([aria-current="true"]):focus-visible {
+    gap: 6px;
+    padding: 0 12px 0 10px;
+  }
+
+  .about-nav a svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
 .journal {
   margin-top: 28px;
   padding: 22px;
@@ -484,7 +631,7 @@ html:has(.page-about) {
 
 .note {
   padding-top: 42px;
-  scroll-margin-top: 24px;
+  scroll-margin-top: 84px;
 }
 
 .note-head {
@@ -2372,6 +2519,52 @@ html[data-theme="dark"] .journal-complete {
   color: #f4efe4;
 }
 
+html[data-theme="dark"] .about-nav {
+  border-color: rgba(232, 163, 23, 0.28);
+  background: rgba(18, 26, 23, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.1),
+    0 12px 28px rgba(0, 0, 0, 0.32);
+}
+
+html[data-theme="dark"] .about-nav a {
+  color: #f4efe4;
+}
+
+html[data-theme="dark"] .about-nav a::before {
+  background: rgba(255, 244, 214, 0.14);
+  box-shadow: none;
+  opacity: 0;
+}
+
+html[data-theme="dark"] .about-nav a:not([aria-current="true"]):hover,
+html[data-theme="dark"] .about-nav a:not([aria-current="true"]):focus-visible {
+  color: #f4efe4;
+}
+
+html[data-theme="dark"] .about-nav a:not([aria-current="true"]):hover::before,
+html[data-theme="dark"] .about-nav a:not([aria-current="true"]):focus-visible::before {
+  inset: 0;
+  background: rgba(255, 244, 214, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(232, 163, 23, 0.35);
+  opacity: 1;
+}
+
+html[data-theme="dark"] .about-nav a[aria-current="true"] {
+  color: #1c241c;
+}
+
+html[data-theme="dark"] .about-nav a[aria-current="true"]:hover {
+  background: transparent;
+}
+
+html[data-theme="dark"] .about-nav-knob {
+  background: #e8a317;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 214, 0.45),
+    0 6px 14px rgba(0, 0, 0, 0.28);
+}
+
 html[data-theme="dark"] .page-about .stamp-button[aria-pressed="true"] {
   background: #e8a317;
   border-color: #e8a317;
@@ -2522,6 +2715,10 @@ html[data-theme="dark"] .project-card::after {
   .nav-knob,
   .gate-sim-knob,
   .gate-sim-select button,
+  .about-nav a,
+  .about-nav a::before,
+  .about-nav-knob,
+  .about-nav-label,
   .gate-switch-knob,
   .gate-bulb,
   .gate-lead {
